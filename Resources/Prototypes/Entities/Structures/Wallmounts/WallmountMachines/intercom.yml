@@ -15,7 +15,7 @@
     keysExtractionMethod: Prying
   - type: RadioMicrophone
     powerRequired: true
-    unobstructedRequired: true
+    unobstructedRequired: false
     listenRange: 2
     toggleOnInteract: false
   - type: RadioSpeaker
