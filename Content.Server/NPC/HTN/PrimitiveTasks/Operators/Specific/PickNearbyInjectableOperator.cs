@@ -12,19 +12,23 @@ public sealed partial class PickNearbyInjectableOperator : HTNOperator
     [Dependency] private MedibotSystem _medibot = default!;
     [Dependency] private PathfindingSystem _pathfinding = default!;
 
-    [DataField("rangeKey")] public string RangeKey = NPCBlackboard.MedibotInjectRange;
+    /// <summary>
+    /// How far to consider "nearby."
+    /// </summary>
+    [DataField(required: true)]
+    public string RangeKey;
 
     /// <summary>
-    /// Target entity to inject
+    /// Target entity to inject.
     /// </summary>
-    [DataField("targetKey", required: true)]
-    public string TargetKey = string.Empty;
+    [DataField(required: true)]
+    public string TargetKey;
 
     /// <summary>
     /// Target entitycoordinates to move to.
     /// </summary>
-    [DataField("targetMoveKey", required: true)]
-    public string TargetMoveKey = string.Empty;
+    [DataField(required: true)]
+    public string TargetMoveKey;
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

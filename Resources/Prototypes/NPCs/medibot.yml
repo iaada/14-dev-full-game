@@ -3,15 +3,18 @@
   branches:
   # Observe for targets
   - tasks:
+    - !type:HTNCompoundTask
+      task: MedibotSetInjectRange
     - !type:HTNPrimitiveTask
       operator: !type:UtilityOperator
         proto: MedibotInjectable
         returnType: EnumerableDescending
     - !type:HTNPrimitiveTask
       operator: !type:PickNearbyInjectableOperator
+        rangeKey: InjectRange
         targetKey: Target
         targetMoveKey: TargetCoordinates
-
+      returnType: EnumerableDescending
     - !type:HTNCompoundTask
       task: MedibotGetInRange
     - !type:HTNCompoundTask
@@ -21,6 +24,26 @@
   - tasks:
     - !type:HTNCompoundTask
       task: IdleCompound
+
+- type: htnCompound
+  id: MedibotSetInjectRange
+  branches:
+  - preconditions:
+    - !type:AnchoredPrecondition
+      isAnchored: true
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:DuplicateKey
+        sourceKey: InteractRange
+        destinationKey: InjectRange
+  - preconditions:
+    - !type:AnchoredPrecondition
+      isAnchored: false
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:DuplicateKey
+        sourceKey: InjectSearchRange
+        destinationKey: InjectRange
 
 - type: htnCompound
   id: MedibotGetInRange
